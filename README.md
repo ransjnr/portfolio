@@ -83,3 +83,9 @@ Talks/tutorials and projects retain the reference thumbnail-and-text rows even b
 The profile always shows the five reference icons: Email, GitHub, LinkedIn, Google Scholar, and CV. Set their destinations in **Profile & bio**, including the Google Scholar URL and uploaded CV file. Icons without a supplied destination remain visible without inventing a URL.
 
 `node scripts/sync-cv-content.mjs` audits the saved CMS against the CV-derived starter content and fills missing entries. It keeps existing edits and media, takes a backup before changes, and preserves separate unpublished drafts.
+
+## Journal: articles, blogs, stories, highlights
+
+`/articles` is the public journal: a featured lead story, type filters (Articles, Blog, Stories, Highlights), search, a Highlights rail (once there are three or more), and a card grid. Each post lives at `/articles/<slug>` with a reading-progress bar, sticky table of contents built from `##`/`###` headings, share buttons, tags, and related posts. Light and dark themes follow the site toggle.
+
+Write in Studio under **Articles & stories**. Pick a format, then write in Markdown with the toolbar (headings, bold/italic, links, quotes, `>>` pull quotes, lists, code, dividers, images from the media library, YouTube embeds), using Write, Split, or Preview. The sidebar sets the date, author, URL slug, tags, cover image and caption, and **Feature this post**. A post shows publicly only when its status is **Ready** and you **Publish changes**; posts left as **Draft** stay private even when you publish other edits. Posts without a cover get generated artwork in their format's colour. Markdown is rendered to React elements without raw HTML, so post text cannot inject script.

@@ -12,7 +12,7 @@ let state;try{state=JSON.parse(await readFile(file,'utf8'));}catch(e){if(e.code!
 const media=createMediaStore(resolve(process.env.MEDIA_DIR||resolve(dirname(file),'media')));
 // Add newly introduced page collections without changing existing drafts or published content.
 let migrated=false;
-for(const snapshot of ['draft','published'])for(const key of ['startups','grants','achievements'])if(state[snapshot][key]===undefined){state[snapshot][key]=structuredClone(seed[key]||[]);migrated=true;}
+for(const snapshot of ['draft','published'])for(const key of ['startups','grants','achievements','posts'])if(state[snapshot][key]===undefined){state[snapshot][key]=structuredClone(seed[key]||[]);migrated=true;}
 // Existing news headlines become full articles without overwriting edited fields.
 for(const snapshot of ['draft','published'])state[snapshot].news=state[snapshot].news.map((news,index)=>{
  const reference=seed.news.find(item=>item.id===news.id||item.title===news.title);
@@ -37,7 +37,7 @@ if(path==='/v1/admin/media'&&req.method==='POST'){let name;try{name=decodeURICom
 const mediaAction=path.match(/^\/v1\/admin\/media\/([a-f0-9-]{36})(\/crop)?$/);
 if(mediaAction&&((req.method==='POST'&&mediaAction[2])||(req.method==='PATCH'&&!mediaAction[2]))){const data=JSON.parse((await readBody(req,16384)).toString());return send(mediaAction[2]?201:200,mediaAction[2]?await media.crop(mediaAction[1],data):await media.rename(mediaAction[1],data.name));}
 if(req.method==='GET'&&path==='/v1/admin/content')return send(200,state);
-if(req.method==='PUT'&&path==='/v1/admin/content'){let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>1048576)return send(413,{error:'Content is too large'});}const result=schema.safeParse(JSON.parse(raw));if(!result.success)return send(400,{error:'Invalid content',details:result.error.flatten()});
+if(req.method==='PUT'&&path==='/v1/admin/content'){let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>16777216)return send(413,{error:'Content is too large'});}const result=schema.safeParse(JSON.parse(raw));if(!result.success)return send(400,{error:'Invalid content',details:result.error.flatten()});
 queue=queue.catch(()=>{}).then(async()=>{const next={...state,draft:result.data,updatedAt:new Date().toISOString()};await persist(next);state=next;});await queue;return send(200,state);}
 if(req.method==='POST'&&path==='/v1/admin/publish'){queue=queue.catch(()=>{}).then(async()=>{const next={...state,published:structuredClone(state.draft),publishedAt:new Date().toISOString()};await persist(next);state=next;});await queue;return send(200,state);}
 return send(404,{error:'Not found'});}catch(e){console.error(e.message);return send(e instanceof MediaError?e.status:e instanceof SyntaxError?400:500,{error:e instanceof MediaError?e.message:e instanceof SyntaxError?'Invalid JSON':'Unable to process request'});}

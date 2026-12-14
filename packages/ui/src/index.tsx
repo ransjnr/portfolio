@@ -9,3 +9,4 @@ export function Button({className,variant,size,asChild=false,...props}:React.Com
 export function Input({className,...props}:React.ComponentProps<'input'>){return <input className={cn('ui-input',className)} {...props}/>}
 export function Textarea({className,...props}:React.ComponentProps<'textarea'>){return <textarea className={cn('ui-input ui-textarea',className)} {...props}/>}
 export function Badge({children}:React.PropsWithChildren){return <span className="ui-badge">{children}</span>}
+export {Markdown,Inline,parseMarkdown,headings,headingId,type Heading} from './markdown';

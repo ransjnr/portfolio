@@ -2,11 +2,9 @@
 
 import {useEffect, useState} from 'react';
 import Navigation from './navigation';
+import {asset} from './asset';
 import {newsId,type Content,type Entry,type Timeline} from '@portfolio/content';
 
-const referenceBase = 'https://toufiqmusah.github.io/toufiqmusah/';
-const originalAssets = new Set(['assets/headshot.jpeg','assets/notion-face.png','assets/background.webp','assets/icons8-mail-48.png','assets/icons8-github.svg','assets/icons8-linkedin.svg','assets/scholar-image.png','assets/cv-logo.png','assets/kccr.png','assets/rail.png','paper-figures/towards.png','paper-figures/how-brats.png','paper-figures/automated-ischemic.png','paper-figures/large-kernel.png','paper-figures/brats7.png','paper-figures/mirasol.jpeg','paper-figures/indaba-2.jpeg','paper-figures/hitch.gif','paper-figures/intro-torch.gif','paper-figures/end-to-end.png','paper-figures/pie.tiff']);
-function asset(url:string){const path=url.replace(referenceBase,'');return url.startsWith(referenceBase)&&originalAssets.has(path)?'/reference/'+path:url;}
 function Authors({text,name}:{text:string;name:string}){if(!name)return <>{text}</>;const words=name.trim().split(/\s+/);const abbreviation=words.length>1?`${words[words.length-1]}, ${words[0][0]}.`:name;const escape=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const names=[name,abbreviation];const parts=text.split(new RegExp(`(${names.map(escape).join('|')})`,'g'));return <>{parts.map((part,i)=>names.includes(part)?<strong key={i}>{part}</strong>:<span key={i}>{part}</span>)}</>}
 
 export default function Portfolio({content:c}:{content:Content;unavailable:boolean}) {
