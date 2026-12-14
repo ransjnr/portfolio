@@ -3,10 +3,11 @@ import {useEffect,useRef,useState,type ReactNode} from 'react';
 import Cropper, {type Area} from 'react-easy-crop';
 import {Upload,FolderOpen,Scissors,FileText,X,RotateCw,Image as ImageIcon} from 'lucide-react';
 import {Button,Input} from '@portfolio/ui';
+import {readJson} from './read-json';
 export type MediaAsset={id:string;name:string;originalName?:string;mime:string;size:number;url:string;width?:number;height?:number;animated?:boolean;createdAt:string;originalId?:string};
 const imageAccept='image/jpeg,image/png,image/webp,image/gif,image/avif,image/tiff';
 const fileAccept=imageAccept+',application/pdf,.docx,.xlsx,.pptx,.txt,.csv,.md,.zip';
-async function request(url:string,options?:RequestInit){const response=await fetch(url,options);const data=await response.json();if(!response.ok)throw Error(data.error||'Unable to update media');return data;}
+async function request(url:string,options?:RequestInit){const response=await fetch(url,options);const data=await readJson(response);if(!response.ok)throw Error(data.error||'Unable to update media');return data;}
 async function upload(file:File):Promise<MediaAsset>{if(file.size>20*1024*1024)throw Error('File exceeds 20 MB limit');const form=new FormData();form.set('file',file);return request('/api/media',{method:'POST',body:form});}
 function size(bytes:number){return bytes>=1024*1024?(bytes/1024/1024).toFixed(1)+' MB':Math.max(1,Math.round(bytes/1024))+' KB';}
 export function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{ref.current?.showModal();return()=>ref.current?.close()},[]);return <dialog ref={ref} className="media-dialog" onCancel={e=>{e.preventDefault();onClose()}} aria-label={title}><div className="media-dialog-heading"><h2>{title}</h2><Button variant="ghost" size="icon" aria-label="Close dialog" onClick={onClose}><X size={19}/></Button></div>{children}</dialog>}
