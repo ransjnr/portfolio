@@ -1,0 +1,4 @@
+/** Maps original reference-site asset URLs to the copies bundled in /public/reference. */
+const referenceBase = 'https://toufiqmusah.github.io/toufiqmusah/';
+const originalAssets = new Set(['assets/headshot.jpeg','assets/notion-face.png','assets/background.webp','assets/icons8-mail-48.png','assets/icons8-github.svg','assets/icons8-linkedin.svg','assets/scholar-image.png','assets/cv-logo.png','assets/kccr.png','assets/rail.png','paper-figures/towards.png','paper-figures/how-brats.png','paper-figures/automated-ischemic.png','paper-figures/large-kernel.png','paper-figures/brats7.png','paper-figures/mirasol.jpeg','paper-figures/indaba-2.jpeg','paper-figures/hitch.gif','paper-figures/intro-torch.gif','paper-figures/end-to-end.png','paper-figures/pie.tiff']);
+export function asset(url:string){const path=url.replace(referenceBase,'');return url.startsWith(referenceBase)&&originalAssets.has(path)?'/reference/'+path:url;}
