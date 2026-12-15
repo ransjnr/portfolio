@@ -5,7 +5,7 @@ COPY apps/portfolio/package.json apps/portfolio/package.json
 COPY apps/cms/package.json apps/cms/package.json
 COPY packages/ui/package.json packages/ui/package.json
 COPY packages/content/package.json packages/content/package.json
-COPY services/content-api/package.json services/content-api/package.json
+COPY packages/server/package.json packages/server/package.json
 RUN npm ci
 COPY . .
 FROM base AS portfolio-build
@@ -29,8 +29,3 @@ COPY --from=cms-build /app/apps/cms/.next/standalone ./
 COPY --from=cms-build /app/apps/cms/.next/static ./apps/cms/.next/static
 USER node
 CMD ["node","apps/cms/server.js"]
-FROM base AS api
-ENV NODE_ENV=production PORT=4000 DATA_FILE=/data/content.json
-RUN mkdir /data && chown node:node /data
-USER node
-CMD ["node","services/content-api/src/server.mjs"]

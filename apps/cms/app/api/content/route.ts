@@ -1,3 +1,18 @@
-import {NextResponse} from 'next/server';import {authenticated,sameOrigin} from '../../auth';
-async function proxy(req:Request){try{if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});if(req.method!=='GET'&&!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403});const base=process.env.CONTENT_API_URL||'http://localhost:4000';const response=await fetch(base+'/v1/admin/'+(req.method==='POST'?'publish':'content'),{method:req.method,headers:{Authorization:`Bearer ${process.env.ADMIN_API_TOKEN}`,'Content-Type':'application/json'},body:req.method==='PUT'?await req.text():undefined,cache:'no-store',signal:AbortSignal.timeout(10000)});const text=await response.text();try{JSON.parse(text)}catch{console.error(`Content API returned non-JSON (HTTP ${response.status}) from ${base}`);return NextResponse.json({error:`The content API is not responding correctly (it returned HTTP ${response.status}). Check that it is deployed and that CONTENT_API_URL points to it.`},{status:502,headers:{'Cache-Control':'no-store'}});}return new Response(text,{status:response.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch{return NextResponse.json({error:'Content service unavailable. Check service configuration.'},{status:503});}}
-export {proxy as GET,proxy as PUT,proxy as POST};
+import {NextResponse} from 'next/server';
+import {describeError,getState,publishDraft,saveDraft} from '@portfolio/server';
+import {authenticated,sameOrigin} from '../../auth';
+export const runtime='nodejs';
+const noStore={'Cache-Control':'no-store'};
+async function handle(req:Request,action:()=>Promise<unknown>){
+  try{
+    if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});
+    if(req.method!=='GET'&&!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403});
+    return NextResponse.json(await action(),{headers:noStore});
+  }catch(error){
+    const {status,body}=describeError(error);if(status>=500)console.error('Content request failed:',(error as Error)?.message);
+    return NextResponse.json(body,{status,headers:noStore});
+  }
+}
+export const GET=(req:Request)=>handle(req,getState);
+export const PUT=(req:Request)=>handle(req,async()=>{const text=await req.text();if(text.length>2_000_000)return Promise.reject(Object.assign(Error('Content is too large'),{status:413}));let body:unknown;try{body=JSON.parse(text)}catch{return Promise.reject(Object.assign(Error('Invalid JSON'),{status:400}))}return saveDraft(body);});
+export const POST=(req:Request)=>handle(req,publishDraft);

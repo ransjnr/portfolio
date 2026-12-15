@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {state,initialize,save,publish,published,uploadUrl} from '../convex/backend.ts';
+process.env.ADMIN_API_TOKEN='x'.repeat(40);
+let rows=[];let id=0;
+const ctx={db:{query:()=>({withIndex:(_name,fn)=>{let value;fn({eq:(_key,v)=>{value=v}});return {unique:async()=>rows.find(r=>r.key===value)||null}}}),insert:async(_table,data)=>{rows.push({_id:String(++id),...data});},patch:async(key,data)=>Object.assign(rows.find(r=>r._id===key),data)},storage:{generateUploadUrl:async()=> 'https://example.invalid/upload'}};
+const token=process.env.ADMIN_API_TOKEN;
+await assert.rejects(()=>state._handler(ctx,{token:'wrong'}),/Unauthorized/);
+await assert.rejects(()=>uploadUrl._handler(ctx,{token:'wrong'}),/Unauthorized/);
+assert.equal(await state._handler(ctx,{token}),null);
+await initialize._handler(ctx,{token,draft:'{"title":"Draft"}',published:'{"title":"Live"}',updatedAt:null,publishedAt:null});
+assert.deepEqual(await published._handler(ctx,{}),{title:'Live'});
+await assert.rejects(()=>initialize._handler(ctx,{token,draft:'{}',published:'{}'}),/already exists/);
+await save._handler(ctx,{token,json:'{"title":"Edited"}'});
+assert.deepEqual(await published._handler(ctx,{}),{title:'Live'});
+await publish._handler(ctx,{token});
+assert.deepEqual(await published._handler(ctx,{}),{title:'Edited'});
+await assert.rejects(()=>save._handler(ctx,{token,json:'x'.repeat(900001)}),/900 KB/);
+console.log('Convex backend: auth, import protection, draft isolation, publish, and size limits passed.');

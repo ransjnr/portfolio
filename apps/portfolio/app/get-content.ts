@@ -1,3 +1,5 @@
 import {cache} from 'react';
 import {seed,type Content} from '@portfolio/content';
-export const getContent=cache(async()=>{let content:Content=seed;let unavailable=false;try{const response=await fetch(`${process.env.CONTENT_API_URL||'http://localhost:4000'}/v1/content`,{cache:'no-store',signal:AbortSignal.timeout(4000)});if(!response.ok)throw Error('API unavailable');content=await response.json();}catch{unavailable=true;}return {content,unavailable};});
+import {getPublished} from '@portfolio/server';
+/** Published content from Convex; falls back to the starter content if storage is unreachable. */
+export const getContent=cache(async()=>{let content:Content=seed;let unavailable=false;try{const published=await getPublished();if(!published)throw Error('No published content');content=published;}catch(error){unavailable=true;console.error('Unable to load published content:',(error as Error)?.message);}return {content,unavailable};});

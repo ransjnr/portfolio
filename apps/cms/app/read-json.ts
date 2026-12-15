@@ -7,7 +7,7 @@ export async function readJson(response:Response){
   const text=await response.text();
   try{return JSON.parse(text);}
   catch{
-    const hint=response.status===404?' Check that the content API is deployed and that CONTENT_API_URL points to it.':'';
+    const hint=response.status===404?' Check that the CMS can reach Convex (CONVEX_URL).':'';
     throw Error(`The content service returned an unexpected response (HTTP ${response.status}${response.statusText?' '+response.statusText:''}).${hint}`);
   }
 }
