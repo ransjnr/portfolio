@@ -1,5 +1,23 @@
 import {NextResponse} from 'next/server';
+import {describeError,media} from '@portfolio/server';
 import {authenticated,sameOrigin} from '../../auth';
 export const runtime='nodejs';
-export async function GET(){try{if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});const r=await fetch(`${process.env.CONTENT_API_URL||'http://localhost:4000'}/v1/admin/media`,{headers:{Authorization:`Bearer ${process.env.ADMIN_API_TOKEN}`},cache:'no-store'});return new Response(await r.text(),{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch{return NextResponse.json({error:'Media service unavailable'},{status:503});}}
-export async function POST(req:Request){try{if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});if(!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403});const size=Number(req.headers.get('content-length')||0);if(size>21*1024*1024)return NextResponse.json({error:'File exceeds 20 MB limit'},{status:413});const form=await req.formData();const file=form.get('file');if(!(file instanceof File)||!file.size)return NextResponse.json({error:'Choose a file to upload'},{status:400});if(file.size>20*1024*1024)return NextResponse.json({error:'File exceeds 20 MB limit'},{status:413});const r=await fetch(`${process.env.CONTENT_API_URL||'http://localhost:4000'}/v1/admin/media`,{method:'POST',headers:{Authorization:`Bearer ${process.env.ADMIN_API_TOKEN}`,'Content-Type':file.type||'application/octet-stream','X-File-Name':encodeURIComponent(file.name)},body:await file.arrayBuffer(),signal:AbortSignal.timeout(60000)});return new Response(await r.text(),{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});}catch{return NextResponse.json({error:'Unable to upload file. Please try again.'},{status:503});}}
+export const maxDuration=60;
+const noStore={'Cache-Control':'no-store'};
+const fail=(error:unknown)=>{const {status,body}=describeError(error);if(status>=500)console.error('Media request failed:',(error as Error)?.message);return NextResponse.json(body,{status,headers:noStore});};
+export async function GET(){
+  try{if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});return NextResponse.json(await media.list(),{headers:noStore});}catch(e){return fail(e)}
+}
+// Uploads go straight from the browser to Convex storage ({action:'upload-url'}), then this
+// route processes and records the file ({action:'finalize'}). This avoids serverless body limits.
+export async function POST(req:Request){
+  try{
+    if(!(await authenticated()))return NextResponse.json({error:'Please sign in'},{status:401});
+    if(!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403});
+    const raw=await req.text();if(raw.length>16384)return NextResponse.json({error:'Request too large'},{status:413});
+    let body:{action?:string;storageId?:string;name?:string};try{body=JSON.parse(raw)}catch{return NextResponse.json({error:'Invalid JSON'},{status:400})}
+    if(body.action==='upload-url')return NextResponse.json({url:await media.uploadUrl()},{headers:noStore});
+    if(body.action==='finalize')return NextResponse.json(await media.finalize(String(body.storageId||''),String(body.name||'upload')),{status:201,headers:noStore});
+    return NextResponse.json({error:'Invalid upload action'},{status:400});
+  }catch(e){return fail(e)}
+}

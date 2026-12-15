@@ -2,7 +2,7 @@ node_modules
 .next
 .env*
 !.env.example
-services/content-api/data
+.backups
 *.tsbuildinfo
 .vercel/
 **/.vercel/
