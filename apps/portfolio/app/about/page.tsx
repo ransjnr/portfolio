@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type {Metadata} from 'next';
 import {newsId} from '@portfolio/content';
 import {getContent} from '../get-content';
@@ -27,7 +28,7 @@ export default async function About(){
     {c.experience.length>0&&<section className="section wrap" aria-labelledby="experience"><div className="section-head"><h2 id="experience">Experience</h2></div><Collapsible limit={5} label="Show all experience">{c.experience.map((e,i)=><TimelineRow key={i} item={e}/>)}</Collapsible></section>}
     {c.education.length>0&&<section className="section wrap" aria-labelledby="education"><div className="section-head"><h2 id="education">Education</h2></div>{c.education.map((e,i)=><TimelineRow key={i} item={e}/>)}</section>}
     {recognition.length>0&&<section className="section wrap" aria-labelledby="recognition"><div className="section-head"><h2 id="recognition">Recognition &amp; funding</h2></div>{recognition.map(e=><EntryRow key={e.id} entry={e}/>)}</section>}
-    {c.news.length>0&&<section className="section wrap" id="news" aria-labelledby="news-title"><div className="section-head"><h2 id="news-title">News</h2></div>{c.news.map((n,i)=><div className="timeline-row" key={newsId(n,i)}><time>{n.date}</time><div><h3><a className="u" href={'/news/'+newsId(n,i)}>{n.title}</a></h3></div></div>)}</section>}
+    {c.news.length>0&&<section className="section wrap" id="news" aria-labelledby="news-title"><div className="section-head"><h2 id="news-title">News</h2></div>{c.news.map((n,i)=><div className="timeline-row" key={newsId(n,i)}><time>{n.date}</time><div><h3><Link className="u" href={'/news/'+newsId(n,i)}>{n.title}</Link></h3></div></div>)}</section>}
     {elsewhere.length>0&&<section className="section wrap" aria-labelledby="elsewhere"><div className="section-head"><h2 id="elsewhere">Elsewhere</h2></div><ul className="elsewhere">{elsewhere.map(s=><li key={s.label}><a className="u" href={s.url} {...(s.url.startsWith('mailto:')?{}:{target:'_blank',rel:'noreferrer'})}>{s.label}</a></li>)}</ul></section>}
   </Page>;
 }

@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {useEffect,useMemo,useState} from 'react';
 import {postTypeLabels,postTypes,readingMinutes,type Post} from '@portfolio/content';
 import {Arrow} from '../ui/icons';
@@ -27,7 +28,7 @@ export default function ArticlesIndex({posts,initial}:{posts:Post[];initial:Filt
       <button aria-pressed={!value} onClick={()=>setFilter('')}>All</button>
       {pills.map(p=><button key={p.key} aria-pressed={filter===p.key} onClick={()=>setFilter(filter===p.key?'':p.key)}>{p.label}</button>)}
     </div>}
-    <div className="year-groups">
+    <div className="year-groups list-fade" key={filter}>
       {years.map(year=><section className="year-group" key={year} aria-label={year}>
         <h2 className="year">{year}</h2>
         <div>{shown.filter(p=>(p.date.slice(0,4)||'Undated')===year).map(p=><article className="post-row" key={p.id}>
@@ -37,7 +38,7 @@ export default function ArticlesIndex({posts,initial}:{posts:Post[];initial:Filt
             <div className="meta">{p.date&&<><time dateTime={p.date}>{shortDate(p.date)}</time><i aria-hidden="true"/></>}<span>{readingMinutes(p.body)} min read</span>{p.tags.length>0&&<><i aria-hidden="true"/><span>{p.tags.join(', ')}</span></>}</div>
           </div>
           <Arrow/>
-          <a className="row-link" href={'/articles/'+p.id} aria-label={p.title}/>
+          <Link className="row-link" href={'/articles/'+p.id} aria-label={p.title}/>
         </article>)}</div>
       </section>)}
       {!shown.length&&<p className="writing-empty">Nothing here yet. <button className="u" onClick={()=>setFilter('')}>Show all posts</button></p>}

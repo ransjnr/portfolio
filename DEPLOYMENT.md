@@ -48,7 +48,7 @@ The process environment overrides values in `apps/cms/.env.local`. The importer 
 | Project | Variables |
 | --- | --- |
 | CMS | `CONVEX_URL`, `ADMIN_API_TOKEN`, `CMS_PASSWORD`, `CMS_SESSION_SECRET`, `NEXT_PUBLIC_PORTFOLIO_URL` |
-| Portfolio | `CONVEX_URL` |
+| Portfolio | `CONVEX_URL`, `ANTHROPIC_API_KEY` (for the Interview assistant; optional `INTERVIEW_MODEL`) |
 
 `CONVEX_URL` is the production `.convex.cloud` URL (not `.convex.site`). `NEXT_PUBLIC_PORTFOLIO_URL` is `https://roppong.vercel.app`. `CONTENT_API_URL` is no longer used and can be removed. Credentials belong only in ignored environment files and hosting environment settings. The browser never receives the admin token.
 
@@ -88,6 +88,10 @@ vercel --prod --yes
 ```
 
 If Vercel asks to link an existing project, choose the team that owns these projects and select the matching project above.
+
+## Interview assistant
+
+The round microphone button on every page opens "Interview me", a voice agent: visitors speak a question (browser speech recognition) and hear the answer read aloud (browser speech synthesis), with live captions. It keeps listening after each answer so the interview flows hands-free. Browsers without speech recognition show one text field as a fallback. Answers stream from Claude (`claude-opus-5-5` at low effort, with server-side refusal fallbacks) and are grounded in a system prompt built from your **published** content, so publish in Studio to update what it knows. The prompt is cached, so repeat questions are cheaper. Set `ANTHROPIC_API_KEY` in the portfolio project to turn it on; without it the button still appears and explains that the assistant isn't set up. Each visitor IP is limited to 20 questions per 10 minutes per server instance, and long conversations are capped. Monitor spend in the Anthropic Console and set a spend limit there.
 
 ## Editing and uploads
 

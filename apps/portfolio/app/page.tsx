@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type {Metadata} from 'next';
 import {formatPostDate,livePosts,readingMinutes,type Content,type Entry} from '@portfolio/content';
 import {getContent} from './get-content';
@@ -30,13 +31,13 @@ export default async function Home(){
     <section className="hero wrap" aria-labelledby="hero-title">
       <h1 id="hero-title">{lineOne}<span>{lineTwo}</span></h1>
       <Intro content={c}/>
-      <a className="more u" href="/about">More about me</a>
+      <Link className="more u" href="/about">More about me</Link>
     </section>
 
     {featured.length>0&&<section className="featured wrap" aria-label="Featured work">{featured.map(e=><Feature key={e.id} entry={e}/>)}</section>}
 
     {more.length>0&&<section className="section wrap" aria-labelledby="more-work">
-      <div className="section-head"><h2 id="more-work">More work</h2><a className="u" href="/work">All work</a></div>
+      <div className="section-head"><h2 id="more-work">More work</h2><Link className="u" href="/work">All work</Link></div>
       <WorkList items={more}/>
     </section>}
 
@@ -46,12 +47,12 @@ export default async function Home(){
     </section>}
 
     {posts.length>0&&<section className="section wrap" aria-labelledby="writing">
-      <div className="section-head"><h2 id="writing">Writing</h2><a className="u" href="/articles">All writing</a></div>
-      {posts.map(p=><article className="post-row" key={p.id}><div><h3>{p.title}</h3>{p.excerpt&&<p>{p.excerpt}</p>}<div className="meta">{p.date&&<time dateTime={p.date}>{formatPostDate(p.date)}</time>}{p.date&&<i aria-hidden="true"/>}<span>{readingMinutes(p.body)} min read</span></div></div><Arrow/><a className="row-link" href={'/articles/'+p.id} aria-label={p.title}/></article>)}
+      <div className="section-head"><h2 id="writing">Writing</h2><Link className="u" href="/articles">All writing</Link></div>
+      {posts.map(p=><article className="post-row" key={p.id}><div><h3>{p.title}</h3>{p.excerpt&&<p>{p.excerpt}</p>}<div className="meta">{p.date&&<time dateTime={p.date}>{formatPostDate(p.date)}</time>}{p.date&&<i aria-hidden="true"/>}<span>{readingMinutes(p.body)} min read</span></div></div><Arrow/><Link className="row-link" href={'/articles/'+p.id} aria-label={p.title}/></article>)}
     </section>}
 
     {papers.length>0&&<section className="section wrap" aria-labelledby="research">
-      <div className="section-head"><h2 id="research">Research</h2><a className="u" href="/work#more-work">All research</a></div>
+      <div className="section-head"><h2 id="research">Research</h2><Link className="u" href="/work#more-work">All research</Link></div>
       {papers.map(p=><article className="post-row" key={p.id}><div><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<div className="meta">{[p.venue,p.year].filter(Boolean).join(' · ')}</div></div>{p.url?<><Arrow/><a className="row-link" href={asset(p.url)} target="_blank" rel="noreferrer" aria-label={p.title}/></>:<span/>}</article>)}
     </section>}
   </Page>;

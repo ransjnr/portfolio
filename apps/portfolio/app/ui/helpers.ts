@@ -23,9 +23,9 @@ export function linkTargets(c:Content):LinkTarget[]{
   return all.filter(e=>e.url).map(e=>({name:splitTitle(e.title).name.replace(/\s+—.*$/,''),url:e.url,image:e.image?asset(e.image):undefined})).filter((t,i,a)=>t.name.length>2&&a.findIndex(x=>x.name===t.name)===i);
 }
 
-export type Social={label:string;url:string;icon:'github'|'linkedin'|'scholar'|'mail'|'cv'|'rss'};
+export type Social={label:string;url:string;icon:'github'|'linkedin'|'scholar'|'curius'|'instagram'|'mail'|'cv'|'rss'};
 export function socials(c:Content,{rss=false}:{rss?:boolean}={}):Social[]{
   const p=c.profile;
-  return ([['GitHub',p.github,'github'],['LinkedIn',p.linkedin,'linkedin'],['Google Scholar',p.googleScholar||'','scholar'],['Email',p.email?'mailto:'+p.email:'','mail'],['CV',p.cvUrl,'cv']] as const)
+  return ([['GitHub',p.github,'github'],['LinkedIn',p.linkedin,'linkedin'],['Google Scholar',p.googleScholar||'','scholar'],['Curius',p.curius||'','curius'],['Instagram',p.instagram||'','instagram'],['Email',p.email?'mailto:'+p.email:'','mail'],['CV',p.cvUrl,'cv']] as const)
     .filter(([,url])=>url).map(([label,url,icon])=>({label,url:asset(url),icon} as Social)).concat(rss?[{label:'RSS feed',url:'/articles/rss.xml',icon:'rss'}]:[]);
 }
