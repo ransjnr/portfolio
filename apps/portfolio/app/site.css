@@ -297,69 +297,24 @@ details.more-rows[open] summary{display:none}
 .not-found-links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:36px;font-weight:500}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
 
-/* ───────── Interview assistant ───────── */
-.interview{position:fixed;right:24px;bottom:22px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
-.interview>*{pointer-events:auto}
-.interview-fab{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:0 12px 30px -10px color-mix(in srgb,var(--accent) 70%,transparent),0 2px 6px rgba(0,0,0,.25);transition:transform .25s var(--ease),box-shadow .25s;animation:fab-bob 4s ease-in-out infinite}
-.interview-fab::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:fab-ping 2.8s var(--ease) infinite 1s}
-.interview-fab:hover{transform:scale(1.07)}
-.interview-fab:active{transform:scale(.94)}
-.interview-fab.open{animation:none}
-.interview-fab.open::after{display:none}
-@keyframes fab-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@keyframes fab-ping{0%{opacity:.6;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.55)}}
-.interview-bubble{position:relative;padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--pill);color:var(--pill-text);font-size:15px;font-weight:500;box-shadow:var(--shadow);animation:bubble-in .45s var(--ease) both}
-@keyframes bubble-in{from{opacity:0;transform:translateY(8px) scale(.9)}}
-.interview-avatar{flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:600}
-.interview-avatar img{width:100%;height:100%;object-fit:cover}
-.interview .icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--muted);transition:background .2s,color .2s}
-.interview .icon:hover{color:var(--text);background:color-mix(in srgb,var(--text) 7%,transparent)}
-.voice-pane{width:min(340px,calc(100vw - 32px));display:flex;flex-direction:column;border-radius:28px;background:var(--bg-raised);border:1px solid var(--line-strong);box-shadow:0 30px 80px -24px rgba(0,0,0,.6);overflow:hidden;transform-origin:bottom right;animation:pane-in .4s var(--ease) both}
-@keyframes pane-in{from{opacity:0;transform:translateY(14px) scale(.94)}}
-.voice-head{display:flex;align-items:center;gap:12px;padding:14px 12px 10px 16px}
-.voice-head>div{flex:1;min-width:0}
-.voice-head h2{font-size:16px;font-weight:500;letter-spacing:-.01em}
-.voice-head p{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
-.voice-head p i{width:6px;height:6px;border-radius:50%;background:#3fbf72}
-.voice-stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 20px 8px}
-.orb{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
-.orb:disabled{cursor:default;opacity:.5}
-.orb-core{position:relative;z-index:2;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:var(--on-accent);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 55%,white),var(--accent) 55%,color-mix(in srgb,var(--accent) 70%,black));box-shadow:0 16px 40px -12px color-mix(in srgb,var(--accent) 80%,transparent),inset 0 -6px 16px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
-.orb:hover .orb-core{transform:scale(1.04)}
-.orb:active .orb-core{transform:scale(.95)}
-.orb-ring{position:absolute;inset:18px;border-radius:50%;border:2px solid var(--accent);opacity:0}
-.orb-bars{position:absolute;z-index:3;display:none;gap:5px;align-items:center;height:36px}
-.orb-bars i{width:5px;height:12px;border-radius:3px;background:var(--on-accent);animation:bar .9s ease-in-out infinite}
-.orb-bars i:nth-child(2){animation-delay:.12s}.orb-bars i:nth-child(3){animation-delay:.24s}.orb-bars i:nth-child(4){animation-delay:.36s}.orb-bars i:nth-child(5){animation-delay:.48s}
-@keyframes bar{0%,100%{height:10px}50%{height:34px}}
-.phase-idle .orb-core{animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.04)}}
-.phase-listening .orb-ring{animation:ripple 1.6s var(--ease) infinite}
-.phase-listening .orb-ring.r2{animation-delay:.8s}
-@keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-.phase-thinking .orb-core{animation:think 1.4s ease-in-out infinite}
-@keyframes think{50%{filter:brightness(1.18) saturate(1.2);transform:scale(.96)}}
-.phase-speaking .orb-core svg{opacity:0}
-.phase-speaking .orb-bars{display:flex}
-.phase-error .orb-core{filter:grayscale(.6)}
-.voice-state{font-size:14px;color:var(--muted);text-align:center;min-height:1.4em}
-.captions{margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--text) 5%,transparent);min-height:88px;max-height:190px;overflow-y:auto;font-size:14.5px;line-height:1.55;display:grid;gap:8px;overscroll-behavior:contain}
-.captions span{display:block;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.caption-you{color:var(--text-2)}
-.caption-ai{color:var(--text)}
-.caption-note{color:var(--text-2)}
-.try{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.try button{text-align:left;font-size:14px;color:var(--text-2);padding:3px 0;transition:color .2s}
-.try button:hover{color:var(--accent)}
-.voice-type{display:flex;gap:6px;margin:10px 16px 0}
-.voice-type input{flex:1;min-width:0;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);font:inherit;font-size:14.5px;outline:0}
-.voice-type input:focus{border-color:var(--accent)}
-.voice-type button{height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:500}
-.voice-type button:disabled{opacity:.4}
-.interview-note{padding:12px 16px 14px;font-size:11.5px;color:var(--muted);text-align:center}
-@media (max-width:760px){
-  .interview{right:14px;bottom:84px}
-  .interview-fab{width:50px;height:50px}
-  .voice-pane{position:fixed;inset:auto 8px 8px 8px;width:auto;border-radius:26px}
-}
-@media (prefers-reduced-motion:reduce){.interview-fab,.interview-fab::after,.voice-pane,.interview-bubble,.orb-core,.orb-ring,.orb-bars i{animation:none!important}}
+/* ───────── Interview me (voice) ───────── */
+.header-actions{display:flex;align-items:center;gap:10px}
+.voice-mic{position:relative;display:flex;flex-direction:column;align-items:center}
+.mic-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);color:var(--text);background:transparent;transition:border-color .25s,transform .2s var(--ease)}
+.mic-btn:hover{border-color:var(--text)}
+.mic-btn:active{transform:scale(.94)}
+.voice-mic:not(.is-idle) .mic-btn{border-color:var(--text)}
+/* The waveform under the mic: hidden at rest, a travelling wave while active. */
+.mic-wave{position:absolute;top:calc(100% + 6px);left:50%;width:34px;height:10px;margin-left:-17px;overflow:hidden;opacity:0;transition:opacity .3s}
+.mic-wave path{fill:none;stroke:var(--text);stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke;transform-box:view-box;transform-origin:0 6px;--amp:.6;animation:wave-move 1.1s linear infinite}
+.voice-mic:not(.is-idle) .mic-wave{opacity:1}
+.is-listening .mic-wave path{--amp:.55;animation-duration:1.3s}
+.is-thinking .mic-wave path{--amp:.12;animation-duration:2s}
+.is-thinking .mic-wave{animation:wave-breathe 1.4s ease-in-out infinite}
+.is-speaking .mic-wave path{--amp:1;animation-duration:.7s}
+@keyframes wave-move{from{transform:translateX(0) scaleY(var(--amp))}to{transform:translateX(-20px) scaleY(var(--amp))}}
+@keyframes wave-breathe{50%{opacity:.45}}
+.mic-hint{position:absolute;top:calc(100% + 14px);right:-8px;white-space:nowrap;padding:7px 12px;border-radius:12px 4px 12px 12px;background:var(--pill);color:var(--pill-text);font-size:13.5px;font-weight:500;box-shadow:var(--shadow);animation:hint-in .4s var(--ease) both;z-index:5}
+@keyframes hint-in{from{opacity:0;transform:translateY(-4px)}}
+@media (max-width:760px){.mic-hint{white-space:normal;width:max-content;max-width:220px}}
+@media (prefers-reduced-motion:reduce){.mic-wave path{animation:none;transform:scaleY(.6)}.is-thinking .mic-wave,.mic-hint{animation:none}}

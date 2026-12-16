@@ -2,8 +2,6 @@ import type {Metadata,Viewport} from 'next';
 import '@portfolio/ui/styles.css';
 import './site.css';
 import Dock from './ui/dock';
-import Interview from './ui/interview';
-import {asset} from './asset';
 import {Footer,Header} from './ui/chrome';
 import {getContent} from './get-content';
 
@@ -30,7 +28,6 @@ export default async function Layout({children}:{children:React.ReactNode}){
       {children}
       <Footer content={content}/>
       <Dock/>
-      <Interview name={content.profile.name} portrait={content.profile.portrait?asset(content.profile.portrait):undefined}/>
     </body>
   </html>;
 }
