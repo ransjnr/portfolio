@@ -51,7 +51,7 @@ export default async function Home(){
     </section>}
 
     {papers.length>0&&<section className="section wrap" aria-labelledby="research">
-      <div className="section-head"><h2 id="research">Research</h2><a className="u" href="/work#publications">All publications</a></div>
+      <div className="section-head"><h2 id="research">Research</h2><a className="u" href="/work#more-work">All research</a></div>
       {papers.map(p=><article className="post-row" key={p.id}><div><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<div className="meta">{[p.venue,p.year].filter(Boolean).join(' · ')}</div></div>{p.url?<><Arrow/><a className="row-link" href={asset(p.url)} target="_blank" rel="noreferrer" aria-label={p.title}/></>:<span/>}</article>)}
     </section>}
   </Page>;

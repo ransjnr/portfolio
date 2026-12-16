@@ -1,13 +1,13 @@
 /* ───────── Tokens ───────── */
 :root,[data-theme="dark"]{
-  --bg:#1b1b1a;--bg-raised:#232322;--card-a:#1f2420;--card-b:#1e2230;--card-c:#251f22;
+  --bg:#1b1b1a;--bg-raised:#232322;--card-a:#1f2420;--card-b:#29241f;--card-c:#2a2124;--card-d:#1e2230;
   --text:#efede8;--text-2:#b4b2ab;--muted:#8d8b85;--line:#2f2f2d;--line-strong:#3c3c39;
   --pill:#efebe2;--pill-text:#1b1b1a;--window:#141413;--window-line:#2a2a28;
   --shadow:0 18px 50px -20px rgba(0,0,0,.6);
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#f6f5f1;--bg-raised:#ffffff;--card-a:#e9eee7;--card-b:#e6e9f3;--card-c:#f1e8ea;
+  --bg:#f6f5f1;--bg-raised:#ffffff;--card-a:#e8eee6;--card-b:#f1ebe0;--card-c:#f2e6e8;--card-d:#e5e9f4;
   --text:#1b1b1a;--text-2:#4a4944;--muted:#77756e;--line:#e2e0d9;--line-strong:#d3d0c7;
   --pill:#1b1b1a;--pill-text:#f6f5f1;--window:#ffffff;--window-line:#e4e2db;
   --shadow:0 18px 50px -24px rgba(20,20,10,.25);
@@ -57,8 +57,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ───────── Featured cards ───────── */
 .featured{display:grid;gap:64px;padding-bottom:40px}
 .feature-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:420px;border-radius:32px;overflow:hidden;background:var(--card-a);isolation:isolate;transition:transform .5s var(--ease)}
-.feature:nth-child(3n+2) .feature-card{background:var(--card-b)}
-.feature:nth-child(3n+3) .feature-card{background:var(--card-c)}
+.feature:nth-child(4n+2) .feature-card{background:var(--card-b)}
+.feature:nth-child(4n+3) .feature-card{background:var(--card-c)}
+.feature:nth-child(4n+4) .feature-card{background:var(--card-d)}
+/* Icon tiles vary like product icons: dark with a coloured mark, or a solid colour. */
+.feature:nth-child(4n+2) .app-icon{background:#d9a03a;border-color:transparent;color:#1b1b1a}
+.feature:nth-child(4n+3) .app-icon{color:#3fbf72}
+.feature:nth-child(4n+4) .app-icon{background:#e0607e;border-color:transparent;color:#fff}
 .feature-copy{display:flex;flex-direction:column;justify-content:space-between;padding:36px}
 .feature-name{display:flex;align-items:center;gap:16px;font-size:22px;font-weight:500;letter-spacing:-.01em}
 .app-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--window);border:1px solid var(--window-line);color:var(--accent);font-size:22px;font-weight:700;overflow:hidden}
@@ -74,6 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .window-body{padding:18px 18px 0;display:grid;gap:10px}
 .window-body p{font:500 12px/1.5 var(--mono);color:var(--muted)}
 .window-body p b{color:var(--accent);font-weight:500}
+.window-body p.window-text{font:400 13px/1.55 var(--sans);color:var(--text-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
 .stack span{font:500 11px var(--mono);padding:5px 9px;border-radius:7px;background:var(--bg-raised);border:1px solid var(--window-line);color:var(--text-2)}
 .window-graph{margin-top:8px;height:90px;border-radius:10px;background:linear-gradient(180deg,var(--accent-soft),transparent);position:relative;overflow:hidden}
@@ -93,7 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .work-list{list-style:none}
 .work-row{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) 170px 96px 24px;align-items:center;gap:12px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
 .work-row .num{font:500 14px var(--mono);color:var(--accent)}
-.work-row h3{font-size:clamp(19px,2vw,23px);font-weight:500;letter-spacing:-.015em;transition:transform .35s var(--ease)}
+.work-row h3{font-size:clamp(19px,2vw,23px);font-weight:500;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .35s var(--ease)}
 .work-row .cat,.work-row .yr{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .work-row .yr{text-align:right}
 .work-row svg{color:var(--muted);transition:transform .3s var(--ease),color .3s}
@@ -120,8 +126,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .post-row:hover svg{color:var(--text);transform:translate(2px,-2px)}
 
 /* ───────── Page heads (Work, About, Writing) ───────── */
-.page-head{padding:72px 0 8px}
-.page-head h1{font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:500;letter-spacing:-.035em}
+.page-head{padding:72px 0 64px}
+.work-cards{gap:80px}
+.page-head h1{font-size:clamp(44px,7vw,64px);line-height:1.05;font-weight:500;letter-spacing:-.035em}
 .page-head h1 span{color:var(--accent)}
 .page-head p{margin-top:24px;max-width:36em;color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
 .about-top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;align-items:start;padding-top:72px}
