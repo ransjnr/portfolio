@@ -1,4 +1,5 @@
-import type {Entry} from '@portfolio/content';
+import Link from 'next/link';
+import {projectSlug,type Entry} from '@portfolio/content';
 import {ProjectVisual} from './window';
 import {initials,splitTitle} from './helpers';
 
@@ -12,7 +13,7 @@ export function Feature({entry}:{entry:Entry}){
         <h3 className="feature-title">{tagline}</h3>
       </div>
       <div className="feature-visual"><ProjectVisual entry={entry}/></div>
-      {entry.url&&<a className="card-link" href={entry.url} target="_blank" rel="noreferrer" aria-label={`${name} — visit project`}/>}
+      <Link className="card-link" href={`/work/${projectSlug(entry)}`} aria-label={`${name}: read the case study`}/>
     </div>
     {entry.description&&<p className="feature-desc">{entry.description}</p>}
   </article>;

@@ -1,4 +1,4 @@
-import type {Content,Entry} from '@portfolio/content';
+import {projectSlug,type Content,type Entry} from '@portfolio/content';
 import type {WorkItem} from './work-list';
 import {splitTitle,stack} from './helpers';
 
@@ -9,7 +9,7 @@ const venture=(e:Entry):WorkItem=>({key:'s'+e.id,title:e.title,category:'Venture
 
 /** Home page list: projects not already featured, then ventures that are not also projects. */
 export function workItems(c:Content,skip:Entry[]=[]):WorkItem[]{
-  const projects=c.projects.filter(e=>!skip.includes(e)).map(e=>({key:'p'+e.id,title:splitTitle(e.title).name,category:stack(e.venue)[0]||'Project',year:e.year,href:e.url||undefined,entry:e}));
+  const projects=c.projects.filter(e=>!skip.includes(e)).map(e=>({key:'p'+e.id,title:splitTitle(e.title).name,category:e.category||stack(e.venue)[0]||'Project',year:e.year,href:`/work/${projectSlug(e)}`,entry:e}));
   const taken=new Set(c.projects.map(e=>splitTitle(e.title).name.toLowerCase()));
   return [...projects,...(c.startups||[]).filter(e=>!taken.has(splitTitle(e.title).name.toLowerCase())).map(venture)];
 }
