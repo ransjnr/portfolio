@@ -55,9 +55,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .u:hover{background-size:0 1px;background-position:100% 100%}
 
 /* ───────── Header ───────── */
-.site-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.signature{font:400 40px/1 var(--script);letter-spacing:.01em;color:var(--text);white-space:nowrap;padding-top:6px}
-.say-hi{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--pill);color:var(--pill-text);font-size:15px;font-weight:500;transition:transform .2s var(--ease)}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.signature{min-width:0;font:400 40px/1 var(--script);letter-spacing:.01em;color:var(--text);white-space:nowrap;padding-top:6px}
+.say-hi{flex:none;white-space:nowrap;display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--pill);color:var(--pill-text);font-size:15px;font-weight:500;transition:transform .2s var(--ease)}
 .say-hi:hover{transform:translateY(-1px)}
 
 /* ───────── Hero ───────── */
@@ -206,7 +206,10 @@ details.more-rows[open] summary{display:none}
 /* ───────── Responsive ───────── */
 @media (max-width:760px){
   body{font-size:16px}
-  .signature{font-size:34px}
+  .signature{font-size:clamp(23px,7.2vw,34px)}
+  .site-header{gap:12px;padding:18px 0}
+  .header-actions{gap:8px}
+  .say-hi{height:36px;padding:0 15px;font-size:14px}
   .hero{padding:56px 0 56px}
   .feature-card{grid-template-columns:1fr;min-height:0;border-radius:24px}
   .feature-copy{padding:26px}
@@ -298,7 +301,7 @@ details.more-rows[open] summary{display:none}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
 
 /* ───────── Interview me (voice) ───────── */
-.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions{flex:none;display:flex;align-items:center;gap:10px}
 .voice-mic{position:relative;display:flex;flex-direction:column;align-items:center}
 .mic-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);color:var(--text);background:transparent;transition:border-color .25s,transform .2s var(--ease)}
 .mic-btn:hover{border-color:var(--text)}
@@ -390,3 +393,6 @@ details.more-rows[open] summary{display:none}
   .case-next{grid-template-columns:1fr;min-height:0;border-radius:24px}
   .case-next .feature-visual{height:200px;margin-left:24px}
 }
+
+/* Phone header: smaller mic so the signature, mic and Say hi sit on one line. */
+@media (max-width:760px){.mic-btn{width:36px;height:36px}.mic-btn svg{width:16px;height:16px}.mic-wave{width:30px;margin-left:-15px}}

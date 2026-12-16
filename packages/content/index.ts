@@ -1,7 +1,9 @@
 import starter from './seed.json';
 export type Entry={id:string;title:string;description:string;venue:string;year:string;url:string;image:string;linkLabel?:string;secondaryUrl?:string;secondaryLabel?:string;
   /** Project case-study fields (optional). */
-  category?:string;client?:string;contribution?:string;stats?:string;body?:string};
+  category?:string;client?:string;contribution?:string;stats?:string;body?:string;
+  /** Square app icon or logo shown beside the project name. */
+  icon?:string};
 /** URL slug for a project page: the name before the first colon, e.g. "MLPARE-Com: …" → "mlpare-com". */
 export function projectSlug(entry:Entry){return slugify(entry.title.split(':')[0]||entry.title);}
 /** "4.6% | rise needed to break even" per line → [{value,label}]. */
@@ -35,7 +37,33 @@ export type Post={
   status:'draft'|'ready';
 };
 
-export type Content={profile:{name:string;role:string;institution:string;bio:string;email:string;portrait:string;logo?:string;cvUrl:string;github:string;linkedin:string;googleScholar?:string;curius?:string;instagram?:string;headline?:string};interests:string[];education:Timeline[];experience:Timeline[];news:NewsEntry[];publications:Entry[];talks:Entry[];tutorials:Entry[];projects:Entry[];skills?:Entry[];startups?:Entry[];grants?:Entry[];achievements?:Entry[];posts?:Post[]};
+/** Site-wide settings edited in Studio → Site settings. Every field is optional; see siteDefaults. */
+export type SiteSettings={
+  title:string;description:string;
+  workIntro:string;writingIntro:string;aboutIntro:string;
+  labelMoreWork:string;labelHowIBuild:string;labelWriting:string;labelResearch:string;labelMoreAboutMe:string;labelSayHi:string;
+  featuredCount:number;showResearch:boolean;
+  defaultTheme:'dark'|'light';defaultAccent:string;
+  footerLinks:string;
+  interviewEnabled:boolean;interviewHint:string;interviewNotes:string;
+};
+export const siteDefaults:SiteSettings={
+  title:'',description:'',
+  workIntro:'Research systems and products I built end to end, and the ventures behind them.',
+  writingIntro:'Articles, notes, stories and highlights from my research and engineering work.',
+  aboutIntro:'',
+  labelMoreWork:'More work',labelHowIBuild:'How I build',labelWriting:'Writing',labelResearch:'Research',labelMoreAboutMe:'More about me',labelSayHi:'Say hi',
+  featuredCount:2,showResearch:true,
+  defaultTheme:'dark',defaultAccent:'blue',
+  footerLinks:'CSR | https://ngotgiants.buildscitech.com',
+  interviewEnabled:true,interviewHint:'Interview me!',interviewNotes:'',
+};
+/** Settings with defaults filled in for anything left empty. */
+export function siteSettings(c:Content):SiteSettings{const s=c.site||{};const out={...siteDefaults};for(const k of Object.keys(siteDefaults) as (keyof SiteSettings)[]){const v=s[k];if(v!==undefined&&v!==null&&!(typeof v==='string'&&v.trim()===''&&!['title','description','aboutIntro','interviewNotes','footerLinks'].includes(k)))(out as Record<string,unknown>)[k]=v;}return out;}
+/** "Label | https://…" per line → [{label,url}]. */
+export function footerLinks(text:string){return text.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(([l,u])=>l&&u).map(([label,url])=>({label,url}));}
+
+export type Content={site?:Partial<SiteSettings>;profile:{name:string;role:string;institution:string;bio:string;email:string;portrait:string;logo?:string;cvUrl:string;github:string;linkedin:string;googleScholar?:string;curius?:string;instagram?:string;headline?:string};interests:string[];education:Timeline[];experience:Timeline[];news:NewsEntry[];publications:Entry[];talks:Entry[];tutorials:Entry[];projects:Entry[];skills?:Entry[];startups?:Entry[];grants?:Entry[];achievements?:Entry[];posts?:Post[]};
 export const seed:Content=starter as Content;
 
 export function newsId(entry:NewsEntry,index:number){return entry.id||`news-${index+1}`;}

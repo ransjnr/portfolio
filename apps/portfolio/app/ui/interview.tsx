@@ -17,7 +17,7 @@ function pickVoice(){const voices=speechSynthesis.getVoices().filter(v=>/^en/i.t
  * "Interview me" voice agent: an outlined mic beside "Say hi". Tap, ask a question out loud,
  * and hear the answer; it keeps listening after each answer until tapped again.
  */
-export default function VoiceMic({name}:{name:string}){
+export default function VoiceMic({name,hint:hintText='Interview me!'}:{name:string;hint?:string}){
   const first=name.split(/\s+/)[0]||name;
   const [phase,setPhase]=useState<Phase>('idle');
   const [hint,setHint]=useState('');
@@ -31,7 +31,7 @@ export default function VoiceMic({name}:{name:string}){
   useEffect(()=>{
     if('speechSynthesis' in window)speechSynthesis.getVoices();
     let seen=false;try{seen=localStorage.getItem('interview-seen')==='1'}catch{}
-    if(!seen){const t=setTimeout(()=>flash('Interview me!',6000),1800);return()=>{clearTimeout(t);stop();};}
+    if(!seen){const t=setTimeout(()=>flash(hintText,6000),1800);return()=>{clearTimeout(t);stop();};}
     return()=>stop();
   },[]);// eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{if(phase==='idle')return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')stop();};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[phase]);// eslint-disable-line react-hooks/exhaustive-deps

@@ -37,7 +37,7 @@ export default function Dock(){
   /** Cross-fade colour changes where the View Transitions API exists. */
   function fade(apply:()=>void){const doc=document as Document&{startViewTransition?:(cb:()=>void)=>unknown};if(doc.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)doc.startViewTransition(apply);else apply();}
   function toggleTheme(){const next=theme==='dark'?'light':'dark';fade(()=>{document.documentElement.dataset.theme=next;});try{localStorage.setItem('portfolio-theme',next)}catch{}setTheme(next);}
-  function choose(id:AccentId){const d=document.documentElement;fade(()=>{if(id===defaultAccent)delete d.dataset.accent;else d.dataset.accent=id;});try{localStorage.setItem('portfolio-accent',id===defaultAccent?'':id)}catch{}setAccent(id);}
+  function choose(id:AccentId){const d=document.documentElement;fade(()=>{d.dataset.accent=id;});try{localStorage.setItem('portfolio-accent',id)}catch{}setAccent(id);}
   function arrows(e:KeyboardEvent<HTMLDivElement>){
     const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(!step)return;e.preventDefault();
     const i=accents.findIndex(a=>a.id===accent);const next=accents[(i+step+accents.length)%accents.length];choose(next.id);
