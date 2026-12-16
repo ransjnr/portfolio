@@ -1,0 +1,22 @@
+import type {Content} from '@portfolio/content';
+import {socials} from './helpers';
+import {SocialIcon} from './icons';
+
+export function Header({content:c}:{content:Content}){
+  return <header className="site-header wrap">
+    <a href="/" className="signature" aria-label={`${c.profile.name}, home`}>{c.profile.name}</a>
+    {c.profile.email?<a className="say-hi" href={'mailto:'+c.profile.email}>Say hi</a>:c.profile.linkedin?<a className="say-hi" href={c.profile.linkedin} target="_blank" rel="noreferrer">Say hi</a>:null}
+  </header>;
+}
+
+export function Footer({content:c}:{content:Content}){
+  return <footer className="site-footer wrap">
+    <nav aria-label="Footer"><span>© {new Date().getFullYear()} {c.profile.name}</span><a href="/work">Work</a><a href="/articles">Writing</a><a href="/about">About</a><a href="https://ngotgiants.buildscitech.com" target="_blank" rel="noreferrer">CSR</a></nav>
+    <div className="socials">{socials(c).map(s=><a key={s.label} href={s.url} aria-label={s.label} title={s.label} {...(s.url.startsWith('mailto:')?{}:{target:'_blank',rel:'noreferrer'})}><SocialIcon icon={s.icon}/></a>)}</div>
+  </footer>;
+}
+
+/** Page frame shared by every public page. */
+export function Page({content,children}:{content:Content;children:React.ReactNode}){
+  return <><Header content={content}/><main id="content">{children}</main><Footer content={content}/></>;
+}

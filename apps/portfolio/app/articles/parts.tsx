@@ -33,5 +33,3 @@ export function PostCard({post,size='md'}:{post:Post;size?:'md'|'sm'}){
 }
 
 export function Avatar({name,portrait}:{name:string;portrait?:string}){const initials=name.split(/\s+/).filter(Boolean).map(p=>p[0]).slice(0,2).join('');return portrait?<img className="ax-avatar" src={asset(portrait)} alt=""/>:<span className="ax-avatar" aria-hidden="true">{initials}</span>}
-
-export function Footer({name}:{name:string}){return <footer className="ax-footer"><div><strong>{name}</strong><span>Journal</span></div><nav aria-label="Footer"><a href="/">Home</a><a href="/#papers">Publications</a><a href="/#projects">Projects</a><a href="/articles">Articles</a></nav><small>© {new Date().getFullYear()} {name}</small></footer>}

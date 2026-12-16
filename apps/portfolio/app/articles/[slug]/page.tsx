@@ -2,10 +2,10 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {livePosts,postTypeLabels} from '@portfolio/content';
 import {Markdown,headings} from '@portfolio/ui';
-import Navigation from '../../navigation';
 import {getContent} from '../../get-content';
+import {Footer,Header} from '../../ui/chrome';
 import {asset} from '../../asset';
-import {Avatar,Cover,Eyebrow,Footer,Meta,PostCard} from '../parts';
+import {Avatar,Cover,Eyebrow,Meta,PostCard} from '../parts';
 import {Contents,ReadingProgress,Share} from '../reader';
 export const dynamic='force-dynamic';
 type Props={params:Promise<{slug:string}>};
@@ -23,8 +23,8 @@ export default async function PostPage({params}:Props){
   const author=post.author||c.profile.name;const isOwner=author===c.profile.name;
   const toc=headings(post.body);
   const related=[...posts.filter(p=>p.id!==post.id&&p.type===post.type),...posts.filter(p=>p.id!==post.id&&p.type!==post.type&&p.tags.some(t=>post.tags.includes(t))),...posts.filter(p=>p.id!==post.id)].filter((p,i,a)=>a.indexOf(p)===i).slice(0,3);
-  return <><Navigation name={c.profile.name} logo={c.profile.logo}/><ReadingProgress/>
-    <main className="ax ax-post">
+  return <><Header content={c}/><ReadingProgress/>
+    <main id="content" className="ax ax-post">
       <header className="ax-post-head">
         <nav className="ax-crumbs" aria-label="Breadcrumb"><a href="/articles">Journal</a><span aria-hidden="true">/</span><a href={'/articles?type='+post.type}>{postTypeLabels[post.type].many}</a></nav>
         <Eyebrow type={post.type}/>
@@ -54,6 +54,6 @@ export default async function PostPage({params}:Props){
       </div>
       {related.length>0&&<section className="ax-related" aria-labelledby="ax-related"><div className="ax-section-head"><h2 id="ax-related">Keep reading</h2><a href="/articles">All posts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div className="ax-grid">{related.map(p=><PostCard key={p.id} post={p}/>)}</div></section>}
     </main>
-    <Footer name={c.profile.name}/>
+    <Footer content={c}/>
   </>;
 }
