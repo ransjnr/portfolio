@@ -19,7 +19,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   return {title:`${name} — ${content.profile.name}`,description:project.description||tagline,openGraph:{title:name,description:project.description||tagline,images:project.image?[asset(project.image)]:undefined}};
 }
 
-function Icon({name,index,large=false}:{name:string;index:number;large?:boolean}){return <span className={`app-icon tone-${index%4}${large?' app-icon-lg':''}`} aria-hidden="true">{initials(name).slice(0,1)}</span>}
+function Icon({name,index,large=false,icon}:{name:string;index:number;large?:boolean;icon?:string}){return <span className={`app-icon tone-${index%4}${large?' app-icon-lg':''}${icon?' has-img':''}`} aria-hidden="true">{icon?<img src={asset(icon)} alt=""/>:initials(name).slice(0,1)}</span>}
 
 export default async function ProjectPage({params}:Props){
   const {slug}=await params;const {content:c,index,project:e}=await load(slug);
@@ -33,7 +33,7 @@ export default async function ProjectPage({params}:Props){
     <article className="case wrap">
       <Link className="case-back" href="/work"><ArrowLeft size={16} aria-hidden="true"/>Work</Link>
       <header className="case-head">
-        <h1><Icon name={name} index={index} large/>{name}</h1>
+        <h1><Icon name={name} index={index} large icon={e.icon}/>{name}</h1>
         <p className="case-lede">{e.description||tagline}</p>
         {(e.category||meta.length>0)&&<p className="case-meta">{e.category&&<span className="case-pill">{e.category}</span>}{meta.map(m=><span key={m}><i aria-hidden="true"/>{m}</span>)}</p>}
         {(e.url||e.secondaryUrl)&&<div className="case-actions">
@@ -57,7 +57,7 @@ export default async function ProjectPage({params}:Props){
         <Link className={`case-next tone-${((index+1)%count)%4}`} href={`/work/${projectSlug(next)}`}>
           <div className="case-next-copy">
             <span className="case-next-label">Next project <ArrowRight size={15} aria-hidden="true"/></span>
-            <div><h2><Icon name={splitTitle(next.title).name} index={(index+1)%count}/><span>{splitTitle(next.title).name}</span></h2><p>{splitTitle(next.title).tagline}</p></div>
+            <div><h2><Icon name={splitTitle(next.title).name} index={(index+1)%count} icon={next.icon}/><span>{splitTitle(next.title).name}</span></h2><p>{splitTitle(next.title).tagline}</p></div>
           </div>
           <div className="feature-visual"><ProjectVisual entry={next as Entry}/></div>
         </Link>
