@@ -23,7 +23,7 @@ export default async function About(){
   const elsewhere=socials(c);
   const paragraphs=p.bio.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
   return <Page content={c}>
-    <header className="page-head wrap"><h1>About</h1>{introLine(p.role,p.institution)&&<p>{introLine(p.role,p.institution)}</p>}</header>
+    <header className="page-head wrap"><h1>About</h1>{(c.site?.aboutIntro?.trim()||introLine(p.role,p.institution))&&<p>{c.site?.aboutIntro?.trim()||introLine(p.role,p.institution)}</p>}</header>
     <section className="section wrap first" aria-labelledby="hello"><div className="section-head narrow"><h2 id="hello">Hello</h2></div><div className="prose">{paragraphs.map((t,i)=><LinkedText key={i} text={t} content={c}/>)}{c.interests.filter(Boolean).length>0&&<p>My research interests: {c.interests.filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')}.</p>}</div></section>
     {c.experience.length>0&&<section className="section wrap" aria-labelledby="experience"><div className="section-head"><h2 id="experience">Experience</h2></div><Collapsible limit={5} label="Show all experience">{c.experience.map((e,i)=><TimelineRow key={i} item={e}/>)}</Collapsible></section>}
     {c.education.length>0&&<section className="section wrap" aria-labelledby="education"><div className="section-head"><h2 id="education">Education</h2></div>{c.education.map((e,i)=><TimelineRow key={i} item={e}/>)}</section>}

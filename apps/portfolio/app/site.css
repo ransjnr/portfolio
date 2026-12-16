@@ -84,6 +84,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .feature-name{display:flex;align-items:center;gap:16px;font-size:22px;font-weight:500;letter-spacing:-.01em}
 .app-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--window);border:1px solid var(--window-line);color:var(--accent);font-size:22px;font-weight:700;overflow:hidden}
 .app-icon img{width:100%;height:100%;object-fit:cover}
+/* An uploaded icon replaces the coloured tile. */
+.app-icon.has-img,.app-icon:has(img){background:var(--window);border-color:var(--window-line)}
 .feature-title{font-size:clamp(30px,4vw,42px);line-height:1.08;font-weight:500;letter-spacing:-.03em;text-wrap:balance;margin-top:40px}
 .feature-visual{position:relative;overflow:hidden}
 .feature-visual>img{position:absolute;top:28px;left:0;width:calc(100% + 40px);max-width:none;height:calc(100% + 40px);object-fit:cover;object-position:left top;border-radius:14px 0 0 0;box-shadow:var(--shadow);transition:transform .8s var(--ease)}
@@ -396,3 +398,6 @@ details.more-rows[open] summary{display:none}
 
 /* Phone header: smaller mic so the signature, mic and Say hi sit on one line. */
 @media (max-width:760px){.mic-btn{width:36px;height:36px}.mic-btn svg{width:16px;height:16px}.mic-wave{width:30px;margin-left:-15px}}
+
+/* Uploaded project icons win over the coloured letter tiles. */
+.app-icon:has(img){background:var(--window)!important;border-color:var(--window-line)!important}

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {Rss} from 'lucide-react';
-import {livePosts} from '@portfolio/content';
+import {livePosts,siteSettings} from '@portfolio/content';
 import {getContent} from '../get-content';
 import {Page} from '../ui/chrome';
 import ArticlesIndex from './articles-index';
@@ -13,7 +13,7 @@ export default async function Articles({searchParams}:Props){
   return <Page content={c}>
     <header className="page-head writing-head wrap">
       <h1>Writing</h1>
-      <p>Articles, notes, stories and highlights from my research and engineering work.</p>
+      {siteSettings(c).writingIntro&&<p>{siteSettings(c).writingIntro}</p>}
       <a className="rss" href="/articles/rss.xml"><Rss aria-hidden="true" size={15} strokeWidth={1.75}/><span className="u">Subscribe by RSS</span></a>
     </header>
     <div className="wrap"><ArticlesIndex posts={livePosts(c)} initial={initial}/></div>
