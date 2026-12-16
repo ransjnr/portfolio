@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type {CSSProperties} from 'react';
 import {formatPostDate,postTypeLabels,readingMinutes,type Post,type PostType} from '@portfolio/content';
 import {asset} from '../asset';
@@ -21,7 +22,7 @@ export function Eyebrow({type,children}:{type:PostType;children?:React.ReactNode
 export function Meta({post}:{post:Post}){return <span className="ax-meta">{post.date&&<time dateTime={post.date}>{formatPostDate(post.date)}</time>}{post.date&&<span aria-hidden="true">·</span>}<span>{readingMinutes(post.body)} min read</span></span>}
 
 export function PostCard({post,size='md'}:{post:Post;size?:'md'|'sm'}){
-  return <a className={'ax-card ax-card-'+size} href={'/articles/'+post.id}>
+  return <Link className={'ax-card ax-card-'+size} href={'/articles/'+post.id}>
     <Cover post={post}/>
     <div className="ax-card-body">
       <Eyebrow type={post.type}/>
@@ -29,9 +30,7 @@ export function PostCard({post,size='md'}:{post:Post;size?:'md'|'sm'}){
       {size==='md'&&post.excerpt&&<p>{post.excerpt}</p>}
       <Meta post={post}/>
     </div>
-  </a>;
+  </Link>;
 }
 
 export function Avatar({name,portrait}:{name:string;portrait?:string}){const initials=name.split(/\s+/).filter(Boolean).map(p=>p[0]).slice(0,2).join('');return portrait?<img className="ax-avatar" src={asset(portrait)} alt=""/>:<span className="ax-avatar" aria-hidden="true">{initials}</span>}
-
-export function Footer({name}:{name:string}){return <footer className="ax-footer"><div><strong>{name}</strong><span>Journal</span></div><nav aria-label="Footer"><a href="/">Home</a><a href="/#papers">Publications</a><a href="/#projects">Projects</a><a href="/articles">Articles</a></nav><small>© {new Date().getFullYear()} {name}</small></footer>}
