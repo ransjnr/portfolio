@@ -30,6 +30,7 @@ export function interviewSystemPrompt(c:Content){
     section('Achievements',(c.achievements||[]).map(entry)),
     section('News',c.news.map(n=>`- ${n.date}: ${n.summary||n.title}${n.content&&n.content!==n.title?` — ${n.content}`:''}`)),
     section('Writing on the site',livePosts(c).map(post=>`- "${post.title}" (${post.date}): ${post.excerpt}`)),
+    c.site?.interviewNotes?.trim()?`## Notes from ${first} for interviews\n${c.site.interviewNotes.trim()}`:'',
   ].filter(Boolean).join('\n\n');
 
   return `You are the AI interview assistant on ${p.name}'s portfolio website. Visitors (recruiters, researchers, collaborators, students) interview you **by voice** to learn about ${first}'s work: they speak their questions and your answers are read aloud. Answer in the first person as ${first} ("I built…", "my research…"), in a warm, clear, confident and humble voice, the way ${first} would speak in a good interview.

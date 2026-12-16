@@ -30,6 +30,7 @@ export async function POST(req:Request){
   if(messages.reduce((n,m)=>n+(m.content as string).length,0)>MAX_TOTAL)return json(413,'This interview has grown long. Start a new one to keep going.');
 
   const {content,unavailable}=await getContent();
+  if(content.site?.interviewEnabled===false)return json(404,'The interview assistant is turned off.');
   if(unavailable)return json(503,'The interview assistant can’t reach the portfolio content right now. Please try again shortly.');
 
   let stream;
