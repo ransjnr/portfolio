@@ -24,8 +24,8 @@ export function linkTargets(c:Content):LinkTarget[]{
 }
 
 export type Social={label:string;url:string;icon:'github'|'linkedin'|'scholar'|'mail'|'cv'|'rss'};
-export function socials(c:Content):Social[]{
+export function socials(c:Content,{rss=false}:{rss?:boolean}={}):Social[]{
   const p=c.profile;
   return ([['GitHub',p.github,'github'],['LinkedIn',p.linkedin,'linkedin'],['Google Scholar',p.googleScholar||'','scholar'],['Email',p.email?'mailto:'+p.email:'','mail'],['CV',p.cvUrl,'cv']] as const)
-    .filter(([,url])=>url).map(([label,url,icon])=>({label,url:asset(url),icon}));
+    .filter(([,url])=>url).map(([label,url,icon])=>({label,url:asset(url),icon} as Social)).concat(rss?[{label:'RSS feed',url:'/articles/rss.xml',icon:'rss'}]:[]);
 }

@@ -203,3 +203,27 @@ details.more-rows[open] summary{display:none}
 @media (hover:none){.preview{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .section-head .count{font:500 13px var(--mono);color:var(--muted)}
+
+/* ───────── Writing index ───────── */
+.writing-head{padding-bottom:48px}
+.rss{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:15px;font-weight:500}
+.rss svg{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.pills button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text-2);font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.pills button:hover{color:var(--text);border-color:var(--muted)}
+.pills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.year-group{display:grid;grid-template-columns:104px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.year-group .year{padding-top:32px;font:400 16px var(--sans);color:var(--muted);letter-spacing:0}
+.year-group .post-row:last-child{border-bottom:0}
+.writing-empty{padding:40px 0;color:var(--muted)}
+.writing-empty button{color:var(--text);margin-left:6px}
+@media (max-width:760px){.year-group{grid-template-columns:1fr}.year-group .year{padding-top:24px}}
+
+/* ───────── About ───────── */
+.section.first{padding-top:24px}
+.section-head.narrow{max-width:42rem}
+.prose{max-width:42rem;padding-top:32px;display:grid;gap:1.15em}
+.prose p{font-size:clamp(17px,1.4vw,18.5px);line-height:1.75;color:var(--text)}
+.prose a.u{color:var(--text)}
+.elsewhere{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:32px}
+.elsewhere a{font-weight:500;font-size:17px}

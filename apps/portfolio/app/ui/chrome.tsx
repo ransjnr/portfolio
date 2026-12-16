@@ -12,7 +12,7 @@ export function Header({content:c}:{content:Content}){
 export function Footer({content:c}:{content:Content}){
   return <footer className="site-footer wrap">
     <nav aria-label="Footer"><span>© {new Date().getFullYear()} {c.profile.name}</span><a href="/work">Work</a><a href="/articles">Writing</a><a href="/about">About</a><a href="https://ngotgiants.buildscitech.com" target="_blank" rel="noreferrer">CSR</a></nav>
-    <div className="socials">{socials(c).map(s=><a key={s.label} href={s.url} aria-label={s.label} title={s.label} {...(s.url.startsWith('mailto:')?{}:{target:'_blank',rel:'noreferrer'})}><SocialIcon icon={s.icon}/></a>)}</div>
+    <div className="socials">{socials(c,{rss:true}).map(s=><a key={s.label} href={s.url} aria-label={s.label} title={s.label} {...(s.url.startsWith('mailto:')?{}:{target:'_blank',rel:'noreferrer'})}><SocialIcon icon={s.icon}/></a>)}</div>
   </footer>;
 }
 
